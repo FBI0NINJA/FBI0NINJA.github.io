@@ -16,9 +16,14 @@
 </div>
 <section id="download"><h2>Download for Windows</h2>
 <p>Windows 10 or 11, 64-bit. Unzip, then run <b>VoiceTyper.exe</b>. Keep the two files in the same folder.</p>
-<p><a class="btn" href="https://gofile.io/d/53oNrvoc" target="_blank" rel="noopener">Download VoiceTyper (zip)</a></p>
+<p><button class="btn" id="dlbtn" type="button">Download VoiceTyper (zip, 4 MB)</button> <span id="dlst" style="color:var(--mut);font-size:14px"></span> <br><small><a href="https://gofile.io/d/53oNrvoc" target="_blank" rel="noopener">Backup download link</a></small></p>
 <div class="note"><b>Good to know:</b> the first start downloads the language file (about 190 MB) and needs the internet once. After that it works offline. Because the app is new and not code-signed, Windows may show a "Windows protected your PC" screen: choose <i>More info</i> then <i>Run anyway</i>. Speed depends on your processor; a normal laptop types each sentence a few seconds after you pause.</div></section>
 <div class="ad-slot" id="ad-mid"><!-- AD SLOT: MIDDLE (responsive). Paste your ad unit code here. -->Ad space (middle)</div>
 <h2>How to use</h2><ol><li>Unzip and open VoiceTyper.exe.</li><li>Choose your language (or Auto-detect) and press <b>Start dictation</b>.</li><li>Click in the app where you want text, then speak. Pause briefly at the end of a sentence and it appears.</li><li>Press <b>Stop</b> when you are done.</li></ol>
 <div class="ad-slot" id="ad-bottom"><!-- AD SLOT: BOTTOM (responsive). Paste your ad unit code here. -->Ad space (bottom)</div>
-<footer>&copy; VoiceTyper &middot; <a href="privacy.html">Privacy</a></footer></main></body></html>
+<footer>&copy; VoiceTyper &middot; <a href="privacy.html">Privacy</a></footer></main><script>
+(function(){var N=22,b=document.getElementById("dlbtn"),st=document.getElementById("dlst");
+b.onclick=async function(){b.disabled=true;try{var parts=[];for(var i=0;i<N;i++){st.textContent="Downloading "+Math.round(i*100/N)+"%";var r=await fetch("dl/p"+String(i).padStart(2,"0")+".txt");if(!r.ok)throw new Error("part "+i);parts.push((await r.text()).replace(/\s+/g,""))}
+var bin=atob(parts.join(""));var u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([u],{type:"application/zip"}));a.download="VoiceTyper-Windows.zip";document.body.appendChild(a);a.click();st.textContent="Done. Check your Downloads folder.";}catch(e){st.textContent="Download failed. Use the backup link."}b.disabled=false}})();
+</script></body></html>
