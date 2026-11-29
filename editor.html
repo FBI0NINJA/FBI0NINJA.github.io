@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><title>Online voice editor - VoiceTyper</title>
+<meta name="description" content="Free online document editor with voice typing in many languages. Save as Word, text, HTML or PDF."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- ===== AD NETWORK SCRIPT GOES HERE (paste the code your ad network gives you, e.g. AdSense verification/loader snippet) ===== -->
+<link rel="stylesheet" href="style.css"></head><body><header class="top"><div class="wrap"><nav><a class="logo" href="index.html">🎙️ VoiceTyper</a><a href="editor.html">Online editor</a><a href="index.html#download">Download for Windows</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main class="wrap"><h1 class="title" style="margin-bottom:0">Online voice editor</h1>
+<p style="color:var(--mut);margin-top:4px">Press the microphone and talk. Works in Chrome and Edge (needs internet). Your text is saved in this browser automatically.</p>
+<div class="ad-slot" id="ad-top"><!-- AD SLOT: TOP BANNER (728x90 / responsive). Paste your ad unit code here. -->Ad space (top banner)</div>
+<div class="ed-bar" role="toolbar">
+<button id="mic" title="Start / stop voice typing">🎤 Start dictation</button>
+<select id="lang" title="Dictation language"></select>
+<span class="sep"></span>
+<select id="blk" title="Style"><option value="p">Paragraph</option><option value="h1">Heading 1</option><option value="h2">Heading 2</option><option value="h3">Heading 3</option><option value="blockquote">Quote</option></select>
+<select id="fs" title="Font size"><option value="3">Normal</option><option value="2">Small</option><option value="5">Large</option><option value="6">Huge</option></select>
+<button data-c="bold"><b>B</b></button><button data-c="italic"><i>I</i></button><button data-c="underline"><u>U</u></button><button data-c="strikeThrough"><s>S</s></button>
+<input type="color" id="col" value="#16181d" title="Text colour"><input type="color" id="hl" value="#fff176" title="Highlight">
+<span class="sep"></span>
+<button data-c="insertUnorderedList">• List</button><button data-c="insertOrderedList">1. List</button>
+<button data-c="justifyLeft">⬅</button><button data-c="justifyCenter">↔</button><button data-c="justifyRight">➡</button>
+<button id="rtl" title="Switch text direction">⇄ RTL/LTR</button>
+<span class="sep"></span>
+<button data-c="undo">↶</button><button data-c="redo">↷</button>
+<button id="find">Find & replace</button>
+<span class="sep"></span>
+<select id="exp"><option value="">Save / export…</option><option value="doc">Word (.doc)</option><option value="txt">Text (.txt)</option><option value="html">Web page (.html)</option><option value="pdf">PDF (print)</option><option value="copy">Copy all</option></select>
+<button id="clear">New</button>
+</div>
+<div id="doc" class="paper" contenteditable="true" spellcheck="true" data-ph="Start typing, or press the microphone and speak…"></div>
+<div class="stat"><span id="wc">0 words</span><span id="st">Ready</span></div>
+<div class="ad-slot" id="ad-mid"><!-- AD SLOT: MIDDLE (responsive). Paste your ad unit code here. -->Ad space (middle)</div>
+<h2>Voice commands</h2><p style="color:var(--mut)">Say <b>new line</b> or <b>new paragraph</b> (English). Punctuation is added automatically by the browser's recognition in most languages.</p>
+<div class="ad-slot" id="ad-bottom"><!-- AD SLOT: BOTTOM (responsive). Paste your ad unit code here. -->Ad space (bottom)</div>
+<footer>&copy; VoiceTyper &middot; <a href="privacy.html">Privacy</a></footer></main>
+<script src="ads.js"></script>
+<script>
+const L=[["Auto (browser language)",""],["Arabic (Egypt) - العربية","ar-EG"],["Arabic (Saudi Arabia)","ar-SA"],["Arabic (UAE)","ar-AE"],["Arabic (Morocco)","ar-MA"],["English (US)","en-US"],["English (UK)","en-GB"],["French","fr-FR"],["Spanish","es-ES"],["Spanish (Mexico)","es-MX"],["German","de-DE"],["Italian","it-IT"],["Portuguese (Brazil)","pt-BR"],["Portuguese (Portugal)","pt-PT"],["Turkish","tr-TR"],["Russian","ru-RU"],["Ukrainian","uk-UA"],["Polish","pl-PL"],["Dutch","nl-NL"],["Hindi","hi-IN"],["Urdu","ur-PK"],["Bengali","bn-BD"],["Persian","fa-IR"],["Hebrew","he-IL"],["Chinese (Mandarin)","zh-CN"],["Chinese (Cantonese)","yue-Hant-HK"],["Japanese","ja-JP"],["Korean","ko-KR"],["Indonesian","id-ID"],["Malay","ms-MY"],["Thai","th-TH"],["Vietnamese","vi-VN"],["Greek","el-GR"],["Swedish","sv-SE"],["Norwegian","nb-NO"],["Danish","da-DK"],["Finnish","fi-FI"],["Czech","cs-CZ"],["Romanian","ro-RO"],["Hungarian","hu-HU"],["Swahili","sw-KE"],["Tamil","ta-IN"],["Telugu","te-IN"],["Filipino","fil-PH"]];
+const $=s=>document.querySelector(s),doc=$('#doc'),lang=$('#lang'),mic=$('#mic'),st=$('#st');
+L.forEach(([n,c])=>{const o=document.createElement('option');o.value=c;o.textContent=n;lang.appendChild(o)});
+lang.value=localStorage.getItem('vt_lang')||'';
+doc.innerHTML=localStorage.getItem('vt_doc')||'';
+const upd=()=>{const t=doc.innerText.trim();$('#wc').textContent=(t?t.split(/\s+/).length:0)+' words, '+t.length+' characters';localStorage.setItem('vt_doc',doc.innerHTML);st.textContent='Saved in this browser'};
+doc.addEventListener('input',upd);upd();
+document.querySelectorAll('[data-c]').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{document.execCommand(b.dataset.c);doc.focus();upd()}});
+$('#blk').onchange=e=>{doc.focus();document.execCommand('formatBlock',false,e.target.value);upd()};
+$('#fs').onchange=e=>{doc.focus();document.execCommand('fontSize',false,e.target.value);upd()};
+$('#col').oninput=e=>{doc.focus();document.execCommand('foreColor',false,e.target.value)};
+$('#hl').oninput=e=>{doc.focus();document.execCommand('hiliteColor',false,e.target.value)};
+$('#rtl').onclick=()=>{doc.dir=doc.dir==='rtl'?'ltr':'rtl';doc.style.textAlign=doc.dir==='rtl'?'right':'left'};
+$('#find').onclick=()=>{const a=prompt('Find:');if(!a)return;const b=prompt('Replace with:');if(b===null)return;doc.innerHTML=doc.innerHTML.split(a).join(b);upd()};
+$('#clear').onclick=()=>{if(confirm('Start a new empty document?')){doc.innerHTML='';upd()}};
+function download(name,type,data){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('#exp').onchange=async e=>{const v=e.target.value;e.target.value='';const dir=doc.dir||'ltr';
+ if(v==='doc')download('document.doc','application/msword','<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"></head><body dir="'+dir+'">'+doc.innerHTML+'</body></html>');
+ if(v==='txt')download('document.txt','text/plain;charset=utf-8','\uFEFF'+doc.innerText);
+ if(v==='html')download('document.html','text/html','<!doctype html><html dir="'+dir+'"><head><meta charset="utf-8"><title>Document</title></head><body>'+doc.innerHTML+'</body></html>');
+ if(v==='pdf')window.print();
+ if(v==='copy'){try{await navigator.clipboard.writeText(doc.innerText);st.textContent='Copied'}catch(_){st.textContent='Copy failed'}}};
+// dictation
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,on=false,interim=null;
+function insert(t){doc.focus();document.execCommand('insertText',false,t)}
+function cmd(t){const s=t.trim().toLowerCase().replace(/[.,!?]/g,'');if(s==='new line'){document.execCommand('insertLineBreak');return true}if(s==='new paragraph'){document.execCommand('insertParagraph');return true}return false}
+function start(){if(!SR){alert('Voice typing needs Chrome or Edge. You can still type here and export your document.');return}
+ rec=new SR();rec.continuous=true;rec.interimResults=false;if(lang.value)rec.lang=lang.value;
+ rec.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal){const t=e.results[i][0].transcript;if(!cmd(t))insert((doc.innerText.trim()?' ':'')+t.trim());upd()}}};
+ rec.onerror=e=>{st.textContent=e.error==='not-allowed'?'Microphone blocked: allow it in the address bar':'Mic error: '+e.error};
+ rec.onend=()=>{if(on){try{rec.start()}catch(_){}}else{mic.classList.remove('on');mic.textContent='🎤 Start dictation'}};
+ on=true;mic.classList.add('on');mic.textContent='⏹ Stop';st.textContent='Listening…';doc.focus();rec.start()}
+function stop(){on=false;if(rec)rec.stop()}
+mic.onmousedown=e=>e.preventDefault();mic.onclick=()=>on?stop():start();
+lang.onchange=()=>{localStorage.setItem('vt_lang',lang.value);if(on){stop();setTimeout(start,400)}};
+</script></body></html>
